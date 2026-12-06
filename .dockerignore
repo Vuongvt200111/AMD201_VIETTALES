@@ -1,0 +1,14 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.idea/
+**/.vscode/
+**/bin/
+**/obj/
+saves/
+*.zip
+*.pyc
+*.pyo
+*.tmp
+*.db-wal
+*.db-shm

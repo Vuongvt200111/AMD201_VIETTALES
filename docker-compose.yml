@@ -1,0 +1,48 @@
+# DOCKER COMPOSE: Cloud Backend Microservices Cluster (ASP.NET Core 8.0 + SQL Server)
+# Project: VIETTALES - Vietnamese Folklore (Act 1: Saint Giong)
+# Start: docker compose up -d --build
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: amd201-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=ThanhGiong_Amd201@2026!
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - amd201-net
+    restart: unless-stopped
+
+  sync-api:
+    build:
+      context: ./Server
+      dockerfile: Dockerfile
+    container_name: amd201-sync-api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5000
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=HybridStorageDb;User Id=sa;Password=ThanhGiong_Amd201@2026!;TrustServerCertificate=True;MultipleActiveResultSets=true
+      - Jwt__Key=ThanhGiong_AMD201_JWT_Secret_Key_2026_SuperSecure
+      - Jwt__Issuer=HybridStorageAPI
+      - Jwt__Audience=HybridStorageClient
+      - Jwt__ExpiryMinutes=1440
+      - AntiCheat__SecretSalt=ThanhGiong_Act1_Offline_2026_SecureSalt
+    ports:
+      - "5000:5000"
+    depends_on:
+      - sqlserver
+    networks:
+      - amd201-net
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+
+networks:
+  amd201-net:
+    driver: bridge

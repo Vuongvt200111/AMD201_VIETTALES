@@ -1,0 +1,26 @@
+{
+  "app_name": "VIETTALES - Discover the Magic of Vietnamese Folklore",
+  "act_name": "Act 1: Thánh Gióng - Trở Thành Anh Hùng",
+  "app_version": "1.0.0",
+  "settings": {
+    "bgm_volume": 0.0,
+    "sfx_volume": 0.1,
+    "language": "vi",
+    "screen_fps": 60,
+    "vibration_enabled": true,
+    "auto_slide_mode": false
+  },
+  "user_progress": {
+    "tutorial_completed": true,
+    "unlocked_acts": [
+      "ACT_1"
+    ],
+    "player_name": "Thánh Gióng",
+    "high_score": 20702,
+    "total_runs": 8
+  },
+  "sync": {
+    "device_id": "93ea924a-8338-4e1a-af1f-1e0fa2ce9f4d",
+    "jwt_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiZGV2XzkzZWE5MjRhLTgzMzgtNGUxYS1hZjFmLTFlMGZhMmNlOWY0ZCIsIlBsYXllck5hbWUiOiJUaMOhbmggR2nDs25nIiwiZXhwIjoxNzk2NTY3MzMzLCJpc3MiOiJIeWJyaWRTdG9yYWdlQVBJIiwiYXVkIjoiSHlicmlkU3RvcmFnZUNsaWVudCJ9.n14pDphdqxxt_45Iv0ebelJMnxfP9ZB5IoMJdH6QDPY"
+  }
+}
